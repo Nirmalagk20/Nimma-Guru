@@ -1,0 +1,195 @@
+-- Nimma Guru — demo seed (Sagar Shegunashi version)
+-- Run in Supabase SQL Editor AFTER schema.sql.
+-- Idempotent: safe to re-run. Removes Lakshmi if she was previously seeded.
+-- All demo passwords: demo-password
+
+create extension if not exists pgcrypto;
+
+delete from auth.users where email = 'lakshmi@nimmaguru.dev';
+
+do $$
+declare
+  v_ramachandra uuid; v_sagar uuid; v_bhairappa uuid; v_shantamma uuid;
+  v_krishnamurthy uuid; v_subbalakshmi uuid; v_govindaraju uuid; v_annapurna uuid;
+  v_manjunatha uuid; v_veena uuid; v_suresh uuid; v_geeta uuid;
+  v_class_paddy uuid; v_class_vedic uuid; v_class_wood uuid;
+begin
+  perform 1 from auth.users where email = 'ramachandra@nimmaguru.dev';
+  if not found then
+    v_ramachandra := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_ramachandra, 'authenticated', 'authenticated', 'ramachandra@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Ramachandra Gowda","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_ramachandra from auth.users where email = 'ramachandra@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'sagar@nimmaguru.dev';
+  if not found then
+    v_sagar := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_sagar, 'authenticated', 'authenticated', 'sagar@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Sagar Shegunashi","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_sagar from auth.users where email = 'sagar@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'bhairappa@nimmaguru.dev';
+  if not found then
+    v_bhairappa := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_bhairappa, 'authenticated', 'authenticated', 'bhairappa@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Bhairappa Hegde","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_bhairappa from auth.users where email = 'bhairappa@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'shantamma@nimmaguru.dev';
+  if not found then
+    v_shantamma := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_shantamma, 'authenticated', 'authenticated', 'shantamma@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Shantamma Naik","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_shantamma from auth.users where email = 'shantamma@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'krishnamurthy@nimmaguru.dev';
+  if not found then
+    v_krishnamurthy := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_krishnamurthy, 'authenticated', 'authenticated', 'krishnamurthy@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Krishnamurthy Iyer","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_krishnamurthy from auth.users where email = 'krishnamurthy@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'subbalakshmi@nimmaguru.dev';
+  if not found then
+    v_subbalakshmi := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_subbalakshmi, 'authenticated', 'authenticated', 'subbalakshmi@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Subbalakshmi Shastri","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_subbalakshmi from auth.users where email = 'subbalakshmi@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'govindaraju@nimmaguru.dev';
+  if not found then
+    v_govindaraju := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_govindaraju, 'authenticated', 'authenticated', 'govindaraju@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Govindaraju Reddy","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_govindaraju from auth.users where email = 'govindaraju@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'annapurna@nimmaguru.dev';
+  if not found then
+    v_annapurna := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_annapurna, 'authenticated', 'authenticated', 'annapurna@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Annapurna Bhat","role":"guru"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_annapurna from auth.users where email = 'annapurna@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'manjunatha@nimmaguru.dev';
+  if not found then
+    v_manjunatha := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_manjunatha, 'authenticated', 'authenticated', 'manjunatha@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Manjunatha Kumar","role":"student"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_manjunatha from auth.users where email = 'manjunatha@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'veena@nimmaguru.dev';
+  if not found then
+    v_veena := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_veena, 'authenticated', 'authenticated', 'veena@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Veena Gowda","role":"student"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_veena from auth.users where email = 'veena@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'suresh@nimmaguru.dev';
+  if not found then
+    v_suresh := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_suresh, 'authenticated', 'authenticated', 'suresh@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Suresh Patil","role":"student"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_suresh from auth.users where email = 'suresh@nimmaguru.dev';
+  end if;
+
+  perform 1 from auth.users where email = 'geeta@nimmaguru.dev';
+  if not found then
+    v_geeta := gen_random_uuid();
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) values ('00000000-0000-0000-0000-000000000000', v_geeta, 'authenticated', 'authenticated', 'geeta@nimmaguru.dev', crypt('demo-password', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"full_name":"Geeta Hegde","role":"student"}'::jsonb, now(), now(), '', '', '', '');
+  else
+    select id into v_geeta from auth.users where email = 'geeta@nimmaguru.dev';
+  end if;
+
+  update public.profiles set village = 'Mandya',          role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=12' where id = v_ramachandra;
+  update public.profiles set village = 'Dharwad',         role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=60' where id = v_sagar;
+  update public.profiles set village = 'Sirsi',           role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=33' where id = v_bhairappa;
+  update public.profiles set village = 'Sagara',          role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=49' where id = v_shantamma;
+  update public.profiles set village = 'Bengaluru Rural', role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=15' where id = v_krishnamurthy;
+  update public.profiles set village = 'Hassan',          role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=44' where id = v_subbalakshmi;
+  update public.profiles set village = 'Tumakuru',        role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=51' where id = v_govindaraju;
+  update public.profiles set village = 'Udupi',           role = 'guru',    avatar_url = 'https://i.pravatar.cc/300?img=47' where id = v_annapurna;
+  update public.profiles set village = 'Mandya',          role = 'student', avatar_url = 'https://i.pravatar.cc/300?img=68' where id = v_manjunatha;
+  update public.profiles set village = 'Mysuru',          role = 'student', avatar_url = 'https://i.pravatar.cc/300?img=29' where id = v_veena;
+  update public.profiles set village = 'Tumakuru',        role = 'student', avatar_url = 'https://i.pravatar.cc/300?img=58' where id = v_suresh;
+  update public.profiles set village = 'Hassan',          role = 'student', avatar_url = 'https://i.pravatar.cc/300?img=24' where id = v_geeta;
+
+  insert into public.gurus (id, headline, bio, years_experience, rating, student_count, hero_image_url, call_time_from, call_time_until, is_verified) values
+    (v_ramachandra, '30 years of organic-farming wisdom', 'Retired agriculture officer from Mandya district. Loves teaching village children how soil, rain and seeds work together.', 30, 4.9, 42, 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70', '6:00 AM', '11:00 AM', true),
+    (v_sagar, 'Mathematics teacher, Dharwad — 25 years', 'Retired senior mathematics lecturer from Karnatak University. Loves teaching algebra, geometry and arithmetic through Vedic-math shortcuts. Patient with first-time learners and SSLC repeaters alike.', 25, 4.9, 58, 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=70', '4:00 PM', '8:00 PM', true),
+    (v_bhairappa, 'Heritage and folklore expert', 'Documented Yakshagana traditions and temple architecture across Uttara Kannada. Teaches young villagers their own heritage.', 42, 4.9, 28, 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=70', '5:30 AM', '9:00 AM', true),
+    (v_shantamma, 'Master carpenter — 30 years', 'Trained at the Sagara woodworking institute. Teaches local joinery for furniture, ploughs and home repair.', 30, 4.7, 19, 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=70', '8:00 AM', '12:00 PM', false),
+    (v_krishnamurthy, 'Retired math teacher, IIT Madras alum', 'After 35 years at Bengaluru schools, moved back to his village. Makes algebra and geometry click through Vedic math shortcuts.', 35, 4.9, 73, 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=70', '3:00 PM', '8:00 PM', true),
+    (v_subbalakshmi, 'Science demonstrator, NCERT trained', 'Brings a kit of bottles, batteries and magnets to every class. Children learn science best through their hands.', 28, 4.8, 34, 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=70', '10:00 AM', '5:00 PM', true),
+    (v_govindaraju, 'Computer trainer, Tumakuru', 'Teaches village students typing, basic word processing, and safe smartphone use for UPI and government services.', 20, 4.6, 51, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70', '5:00 PM', '8:30 PM', false),
+    (v_annapurna, 'English teacher, Udupi', 'Retired CBSE English teacher. Helps PUC students prepare for college entrance interviews.', 32, 4.9, 65, 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=70', '4:00 PM', '7:30 PM', true)
+  on conflict (id) do update set headline = excluded.headline, bio = excluded.bio, years_experience = excluded.years_experience, rating = excluded.rating, student_count = excluded.student_count, hero_image_url = excluded.hero_image_url, call_time_from = excluded.call_time_from, call_time_until = excluded.call_time_until, is_verified = excluded.is_verified;
+
+  delete from public.guru_skills where guru_id in (v_ramachandra, v_sagar, v_bhairappa, v_shantamma, v_krishnamurthy, v_subbalakshmi, v_govindaraju, v_annapurna);
+  insert into public.guru_skills (guru_id, skill_id) select v_ramachandra, id from public.skills where name in ('Agriculture','Heritage');
+  insert into public.guru_skills (guru_id, skill_id) select v_sagar, id from public.skills where name = 'Math';
+  insert into public.guru_skills (guru_id, skill_id) select v_bhairappa, id from public.skills where name in ('Heritage','Traditional Arts');
+  insert into public.guru_skills (guru_id, skill_id) select v_shantamma, id from public.skills where name = 'Carpentry';
+  insert into public.guru_skills (guru_id, skill_id) select v_krishnamurthy, id from public.skills where name in ('Math','Science');
+  insert into public.guru_skills (guru_id, skill_id) select v_subbalakshmi, id from public.skills where name = 'Science';
+  insert into public.guru_skills (guru_id, skill_id) select v_govindaraju, id from public.skills where name = 'Computer Basics';
+  insert into public.guru_skills (guru_id, skill_id) select v_annapurna, id from public.skills where name in ('English','Education');
+
+  delete from public.classes where title in ('Monsoon paddy planting basics','Algebra fundamentals — SSLC prep','Local woodworking joints','Stars and planets — Khagola Shastra','Vedic mathematics shortcuts for SSLC','Smartphone safety for elders','Conversational English for PUC interviews','Yakshagana storytelling workshop','Vachana literature for young readers');
+  v_class_paddy := gen_random_uuid();
+  v_class_vedic := gen_random_uuid();
+  v_class_wood := gen_random_uuid();
+  insert into public.classes (id, guru_id, title, description, category, location, scheduled_at, duration_minutes, hero_image_url) values
+    (v_class_paddy, v_ramachandra, 'Monsoon paddy planting basics', 'Hands-on session on bunding, seed selection and natural fertilizer mixing.', 'Agriculture', 'Samudaya Bhavana, Mandya', now() + interval '3 days', 90, 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70'),
+    (v_class_vedic, v_sagar, 'Algebra fundamentals — SSLC prep', 'From linear equations to simple quadratics. Examples drawn from village life — paddy yield, milk pricing, bus fares.', 'Academic', 'Karnatak Vidyalaya, Dharwad', now() + interval '5 days', 90, 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=70'),
+    (v_class_wood, v_shantamma, 'Local woodworking joints', 'Beginner workshop: half-lap, mortise and dovetail joints.', 'Vocational', 'Karagara Mandali, Sagara', now() + interval '7 days', 120, 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=70'),
+    (gen_random_uuid(), v_subbalakshmi, 'Stars and planets — Khagola Shastra', 'A telescope-free intro to astronomy. Bring a torch.', 'Academic', 'School Ground, Hassan', now() + interval '2 days', 60, 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=900&q=70'),
+    (gen_random_uuid(), v_krishnamurthy, 'Vedic mathematics shortcuts for SSLC', 'Multiplication, squares, divisions in your head.', 'Academic', 'Community Hall, Bengaluru Rural', now() + interval '10 days', 90, 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=70'),
+    (gen_random_uuid(), v_govindaraju, 'Smartphone safety for elders', 'Avoid OTP frauds, identify fake links, use UPI safely.', 'Technology', 'Panchayath Office, Tumakuru', now() + interval '4 days', 60, 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=70'),
+    (gen_random_uuid(), v_annapurna, 'Conversational English for PUC interviews', 'Mock interviews and common questions.', 'Academic', 'Udupi Public Library', now() + interval '12 days', 75, 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=70'),
+    (gen_random_uuid(), v_bhairappa, 'Yakshagana storytelling workshop', 'Learn the gestures and timing behind a Yakshagana scene.', 'Culture', 'Heggade Mane, Sirsi', now() + interval '14 days', 120, 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=70');
+
+  insert into public.class_registrations (class_id, student_id) values (v_class_paddy, v_manjunatha), (v_class_paddy, v_veena), (v_class_vedic, v_geeta), (v_class_vedic, v_suresh), (v_class_wood, v_suresh) on conflict do nothing;
+
+  delete from public.appreciations where guru_id in (v_ramachandra, v_sagar, v_bhairappa, v_shantamma, v_krishnamurthy, v_subbalakshmi, v_govindaraju, v_annapurna);
+  update public.gurus set appreciation_count = 0 where id in (v_ramachandra, v_sagar, v_bhairappa, v_shantamma, v_krishnamurthy, v_subbalakshmi, v_govindaraju, v_annapurna);
+
+  insert into public.appreciations (guru_id, student_id, message, rating) values
+    (v_sagar, v_manjunatha, 'Sir, your algebra shortcuts helped me clear my SSLC paper with full marks. Dhanyavadagalu.', 5),
+    (v_sagar, v_veena, 'I never thought equations could feel like a puzzle. You made math fun, sir!', 5),
+    (v_sagar, v_suresh, 'Best mathematics teacher I have ever had. Patient and very clear.', 5),
+    (v_sagar, v_geeta, 'My father said he wished he had a teacher like you in his school days.', 5),
+    (v_sagar, v_manjunatha, 'I scored 95 in board exam thanks to your evening sessions in Dharwad.', 5),
+    (v_sagar, v_veena, 'Thank you for staying back after class to explain doubts. It meant everything.', 4),
+    (v_krishnamurthy, v_geeta, 'Sir, your Vedic math tricks saved me in mental math drills.', 5),
+    (v_krishnamurthy, v_veena, 'Geometry finally makes sense thanks to your patient drawings.', 5),
+    (v_krishnamurthy, v_manjunatha, 'You taught us squaring numbers in 5 seconds. Magic, sir!', 5),
+    (v_krishnamurthy, v_suresh, 'Best evening tuition I could ever hope for. Thank you.', 4),
+    (v_krishnamurthy, v_geeta, 'My fear of math is gone because of you, sir.', 5),
+    (v_annapurna, v_suresh, 'My college interview went well because of your mock practice sessions.', 5),
+    (v_annapurna, v_veena, 'I can now speak in English without freezing. You were so patient.', 5),
+    (v_annapurna, v_manjunatha, 'Loved the storytelling games. Best English class ever.', 4),
+    (v_annapurna, v_geeta, 'My pronunciation has improved a lot. Thank you teacher.', 5),
+    (v_ramachandra, v_manjunatha, 'Sir, our family field had a great paddy season after your bunding advice.', 5),
+    (v_ramachandra, v_suresh, 'Best natural-farming class. My father came along the second time!', 5),
+    (v_ramachandra, v_veena, 'Learned so much about soil and rain. Thank you sir.', 4),
+    (v_subbalakshmi, v_geeta, 'I made my own simple battery at home after your class! So fun.', 5),
+    (v_subbalakshmi, v_manjunatha, 'You taught us magnetism in 5 minutes when our textbook took 5 pages.', 5),
+    (v_bhairappa, v_veena, 'I learned Yakshagana hand gestures from you and performed at school day.', 5),
+    (v_bhairappa, v_suresh, 'You make our village history feel alive. Thank you ajja.', 5),
+    (v_govindaraju, v_geeta, 'My amma can now do UPI without help thanks to your patient teaching.', 5),
+    (v_govindaraju, v_manjunatha, 'I taught my whole family what you taught me. Thank you sir.', 4),
+    (v_shantamma, v_suresh, 'I made a stool for our home after your class! Best gift to my mother.', 5);
+
+  raise notice 'Seed complete. 8 Gurus. Top of Wall of Fame: Sagar Shegunashi (6 thank-yous).';
+end
+$$;

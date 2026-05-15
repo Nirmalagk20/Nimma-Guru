@@ -1,25 +1,28 @@
 {
   "expo": {
-    "name": "nimma-guru-expo",
+    "name": "Nimma Guru",
     "slug": "nimma-guru-expo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "nimmaguruexpo",
-    "userInterfaceStyle": "automatic",
+    "scheme": "nimmaguru",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "tech.helioai.nimmaguru"
     },
     "android": {
+      "package": "tech.helioai.nimmaguru",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#a5f4bc",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "pan"
     },
     "web": {
       "output": "static",
@@ -33,10 +36,18 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#f7faf4",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#0a6136"
           }
+        }
+      ],
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Nimma Guru needs access to your photos so you can pick a profile picture.",
+          "cameraPermission": "Nimma Guru needs your camera to take a profile picture."
         }
       ]
     ],
